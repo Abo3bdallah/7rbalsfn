@@ -922,6 +922,47 @@
         .close { color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; transition: color 0.3s; }
         .close:hover { color: white; }
 
+        /* --- START: How to Play Modal Styles --- */
+        .modal-body-how-to-play {
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        .modal-body-how-to-play h2 {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-top: 20px;
+        }
+        .modal-body-how-to-play h3 {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-top: 15px;
+        }
+        .modal-body-how-to-play ul {
+            list-style-type: '🚢';
+            padding-right: 30px; /* Space for custom bullet */
+        }
+        .modal-body-how-to-play li {
+            margin-bottom: 10px;
+            padding-right: 10px; /* Space between bullet and text */
+        }
+        .modal-body-how-to-play li::marker {
+            font-size: 1.2em;
+        }
+        .modal-body-how-to-play .points-list-pro {
+            list-style-type: '👍';
+        }
+        .modal-body-how-to-play .points-list-con {
+            list-style-type: '👎';
+        }
+        .modal-body-how-to-play .highlight {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+         /* --- END: How to Play Modal Styles --- */
+
+
         .confirm-actions {
             text-align: center;
             margin-top: 25px;
@@ -1284,6 +1325,11 @@
         </div>
 
         <div class="admin-controls">
+            <!-- تمت إضافة زر "كيف تلعب" هنا -->
+            <button class="neumorphic-btn" onclick="openHowToPlayModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                كيف تلعب؟
+            </button>
         </div>
 
         <div class="turn-control-panel" id="turnControlPanel" style="display: none;">
@@ -1383,11 +1429,11 @@
                         <div class="settings-title">أبعاد الشبكة</div>
                         <div class="form-group">
                             <label class="form-label">عرض الشبكة:</label>
-                            <input type="number" class="form-input" id="gridWidthInput" value="7" min="5" max="15">
+                            <input type="number" class="form-input" id="gridWidthInput" value="9" min="5" max="15">
                         </div>
                         <div class="form-group">
                             <label class="form-label">ارتفاع الشبكة:</label>
-                            <input type="number" class="form-input" id="gridHeightInput" value="7" min="5" max="15">
+                            <input type="number" class="form-input" id="gridHeightInput" value="9" min="5" max="15">
                         </div>
                     </div>
                 </div>
@@ -1503,6 +1549,71 @@
             </div>
         </div>
     </div>
+
+    <!-- START: How to Play Modal -->
+    <div id="howToPlayModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">كيف تلعب "حرب البحار"؟</h2>
+                <span class="close" onclick="closeHowToPlayModal()">&times;</span>
+            </div>
+            <div class="modal-body-how-to-play">
+                <p>أهلاً أيها القادة! هدفكم بسيط: كونوا آخر فريق صامد في البحر!</p>
+
+                <h2>المرحلة الأولى: توزيع القطع (التجهيز)</h2>
+                <h3>رتب قطعك:</h3>
+                <p>كل فريق لديه شبكة خاصة. مهمتك هي سحب السفن والأفخاخ من "مرسى السفن" ووضعها في شبكتك.</p>
+                <h3>قطعك هي:</h3>
+                <ul>
+                    <li>مجموعة سفن بأحجام مختلفة.</li>
+                    <li>لغم واحد (فخ).</li>
+                    <li>فخ قرش واحد (فخ).</li>
+                </ul>
+                <h3>التأكيد:</h3>
+                <p>عندما تنتهي من توزيع قطعك، اضغط على زر "تأكيد الوضع" لينتقل الدور للفريق الذي بعدك. عندما ينتهي الجميع، تبدأ المعركة!</p>
+
+                <h2>المرحلة الثانية: المعركة (الهجوم)</h2>
+                <h3>دورك:</h3>
+                <p>في كل دور، ستهاجم شبكة خصم (ليس شبكتك).</p>
+                <h3>اختر هدفك:</h3>
+                <p>اضغط على أي مربع في شبكة الخصم لإطلاق قذيفة.</p>
+                <h3>النتائج:</h3>
+                <ul>
+                    <li><span style="color: var(--blue-color);">أزرق (خطأ):</span> قذيفتك سقطت في الماء.</li>
+                    <li><span style="color: var(--hit-color);">أحمر (إصابة):</span> أحسنت! لقد أصبت سفينة.</li>
+                    <li><span style="color: var(--miss-color);">رمادي "ظهور السفينة" (إغراق):</span> ممتاز! لقد دمرت السفينة بالكامل.</li>
+                </ul>
+
+                <h2>أهم شيء: النقاط والأفخاخ (ركز هنا!)</h2>
+                <p class="highlight">هنا يكمن التحدي!</p>
+                <h3>النقاط (لصالحك):</h3>
+                <ul class="points-list-pro">
+                    <li>إصابة: كلما أصبت سفينة، يكسب فريقك نقاط.</li>
+                    <li>إغراق: عندما تُغرق سفينة بالكامل، يكسب فريقك نقاط إضافية كثيرة.</li>
+                    <li>مكافأة الدقة: حافظ على دقتك! إذا كانت نسبة إصاباتك عالية مقارنة بأخطائك، ستحصل على نقاط إضافية كمكافأة.</li>
+                </ul>
+                <h3>النقاط (ضدك):</h3>
+                <ul class="points-list-con">
+                    <li>اللغم: احذر! إذا هاجمت مربعاً وكان فيه "لغم" للخصم، فريقك يخسر نقاط فوراً.</li>
+                    <li>الأخطاء المتتالية: لا تضيع رمياتك! إذا أخطأت الهدف عدة مرات متتالية، سيبدأ فريقك بخسارة نقاط كعقوبة.</li>
+                    <li>فخ القرش: هذا هو الأسوأ! إذا هاجمت مربعاً وكان فيه "فخ قرش"، فريقك يُحرم من دوره القادم.</li>
+                </ul>
+
+                <h2>قدرات خاصة (استخدمها بذكاء)</h2>
+                <p>لكل فريق قدرتان يمكن استخدامها مرة واحدة فقط طوال اللعبة:</p>
+                <ul>
+                    <li>الرادار: بدلاً من الهجوم، يمكنك كشف منطقة صغيرة (2x2) في شبكة الخصم لتعرف إذا كان بها قطع أم لا.</li>
+                    <li>ضربة مزدوجة: إذا استخدمت هذه القدرة وأصبت سفينة، ستحصل على رمية إضافية فوراً.</li>
+                </ul>
+                <p class="highlight" style="text-align: center; font-size: 1.3rem; margin-top: 20px;">
+                    الفائز هو الفريق صاحب أعلى نقاط في النهاية، أو آخر فريق تبقى لديه سفن!
+                    <br>
+                    والنقاط والخصومات قابلة للتعديل في الإعدادات
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- END: How to Play Modal -->
 
 
     <script>
@@ -1842,8 +1953,8 @@
 
         class BattleshipGame {
             constructor() {
-                this.gridWidth = 7;
-                this.gridHeight = 7;
+                this.gridWidth = 9;
+                this.gridHeight = 9;
                 this.teams = [];
                 this.numTeams = 3; // Always 3 teams
                 this.defaultTeams = [
@@ -1853,11 +1964,11 @@
                     { name: 'العمالقة', color: '#feca57' }, // Keep 4 for data safety
                 ];
                 this.shipTypes = [
-                    { name: 'حاملة طائرات', size: 5, count: 1 },
-                    { name: 'سفينة حربية', size: 4, count: 1 },
-                    { name: 'بارجة', size: 3, count: 1 },
-                    { name: 'مدمرة', size: 2, count: 2 },
-                    { name: 'غواصة', size: 1, count: 2 }
+                    { name: 'غواصة نووية', size: 5, count: 1 },
+                    { name: 'غواصة', size: 4, count: 1 },
+                    { name: 'قارب سريع', size: 3, count: 1 },
+                    { name: 'باخرة', size: 2, count: 2 },
+                    { name: 'قارب', size: 1, count: 2 }
                 ];
                 this.scoring = { hitPoints: 10, sinkPoints: 50, minePenalty: 50, accuracyBonus: 20, missPenalty: 5 };
                 
@@ -1921,7 +2032,12 @@
 
             renderAdminControls() {
                 const container = document.querySelector('.admin-controls');
+                // ندرج الزر الجديد مع الأزرار الموجودة
                 container.innerHTML = `
+                    <button class="neumorphic-btn" onclick="openHowToPlayModal()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        كيف تلعب؟
+                    </button>
                     <button class="neumorphic-btn" onclick="openAdminPanel()">${this.getIcon('settings')} لوحة التحكم</button>
                     <button class="neumorphic-btn" onclick="openPresenterTools()">${this.getIcon('tools')} أدوات المقدم</button>
                     <button class="neumorphic-btn" onclick="toggleScoreboard()">${this.getIcon('scoreboard')} عرض النقاط</button>
@@ -3270,6 +3386,16 @@
         function openPresenterTools() { document.getElementById('presenterToolsModal').style.display = 'block'; }
         function closePresenterTools() { document.getElementById('presenterToolsModal').style.display = 'none'; }
 
+        // --- START: How to Play Functions ---
+        function openHowToPlayModal() {
+            document.getElementById('howToPlayModal').style.display = 'block';
+        }
+        function closeHowToPlayModal() {
+            document.getElementById('howToPlayModal').style.display = 'none';
+        }
+        // --- END: How to Play Functions ---
+
+
         function showGameOverModal(winner) {
             const modal = document.getElementById('gameOverModal');
             document.getElementById('winnerTitle').textContent = winner ? `🏆 الفريق الفائز: ${winner.name} 🏆` : 'انتهت اللعبة بالتعادل!';
@@ -3459,4 +3585,3 @@
     <p class="copyright-notice">حقوق الطبع والنشر © احمد الذبياني</p>
 </body>
 </html>
-
